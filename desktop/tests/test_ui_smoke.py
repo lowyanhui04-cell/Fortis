@@ -94,3 +94,21 @@ def test_no_unsafe_model_output_insertion(index_html):
         assert "renderMd(" in after or "esc(" in after, \
             "assistant bubble innerHTML must come from renderMd/esc (sanitized markdown)"
     assert "esc(raw)" in script, "mermaid fallback must escape the raw source"
+
+def test_chat_model_role_mapping(index_html):
+    from engine.model_manager import TIERS
+
+    script = _script_body(index_html)
+    match = re.search(
+        r"key:\s*'chat'.*?roles:\s*\[([^\]]*)\]",
+        script,
+    )
+    assert match, "Chat model role group is missing"
+
+    roles = re.findall(r"'([^']+)'", match.group(1))
+    chat_tiers = [
+        tier_id for tier_id, tier in TIERS.items()
+        if any(role in tier["roles"] for role in roles)
+    ]
+
+    assert chat_tiers, "No model tiers match the chat role"
