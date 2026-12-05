@@ -182,7 +182,7 @@ def tier_status() -> dict:
     sel = active and os.path.basename(active).lower()
     out = {}
     for tier_id, info in TIERS.items():
-        downloaded = any(all(m in name for m in info["match"]) for name in local)
+        downloaded = any(any(m in name for m in info["match"]) for name in local)
         active_match = False
         if sel and downloaded:
             active_match = any(m in sel for m in info["match"])

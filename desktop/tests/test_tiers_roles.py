@@ -133,7 +133,7 @@ def test_current_tier_and_tier_status_with_fake_files(temp_models_dir, monkeypat
 
 
 def test_tier_status_matches_unsloth_filenames(temp_models_dir, monkeypatch):
-    from engine.model_manager import current_tier, set_selection
+    from engine.model_manager import current_tier, set_selection, tier_status
     
     filenames_and_expected_tiers = [
         ("Llama-3.1-8B-Q3_K_M-GGUF.gguf", "8b-llama"),
@@ -153,6 +153,11 @@ def test_tier_status_matches_unsloth_filenames(temp_models_dir, monkeypatch):
             f.write(b"fake gguf")
         set_selection(filepath)
         assert current_tier() == expected_tier, f"Expected {expected_tier} for {filename}"
+
+        status = tier_status()
+        assert status[expected_tier]["downloaded"] is True
+        assert status[expected_tier]["active"] is True
+
         os.remove(filepath)
 
 
