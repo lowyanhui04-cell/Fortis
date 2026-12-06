@@ -10,6 +10,7 @@ from core.reports.charts import render_severity_chart, render_framework_chart
 from core.reports.docx_report import render_docx
 from core.reports.pptx_report import render_pptx
 from core.reports.pdf_report import render_pdf
+from pydantic import ValidationError
 
 
 @pytest.fixture
@@ -186,3 +187,45 @@ def test_render_docx_zero_findings(zero_findings_report, tmp_path):
     
     assert result == str(output_path)
     assert output_path.exists()
+
+
+@pytest.mark.parametrize("framework", [
+    "NIST_CSF",
+    "OWASP_TOP10",
+    "CIS_CONTROLS",
+    "MITRE_ATTACK",
+    "CIS_BENCHMARKS",
+    "ISO_27001",
+    "PCI_DSS",
+    "SOC_2",
+    "GDPR",
+    "HIPAA",
+    "NIST_800-53",
+    "CWE_TOP25",
+    None,
+])
+def test_finding_accepts_supported_frameworks(framework):
+    finding = Finding(
+        title="Insecure firewall configuration",
+        severity="High",
+        description="The firewall permits unrestricted inbound traffic.",
+        evidence="permit ip any any",
+        source_file="firewall-config.txt",
+        framework=framework,
+        remediation="Restrict inbound traffic to authorised services.",
+    )
+
+    assert finding.framework == framework
+
+
+def test_finding_rejects_unknown_framework():
+    with pytest.raises(ValidationError, match="framework"):
+        Finding(
+            title="Insecure firewall configuration",
+            severity="High",
+            description="The firewall permits unrestricted inbound traffic.",
+            evidence="permit ip any any",
+            source_file="firewall-config.txt",
+            framework="FAKE_FRAMEWORK",
+            remediation="Restrict inbound traffic to authorised services.",
+        )

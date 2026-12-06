@@ -31,8 +31,11 @@ from engine import chat
 from .reports.schema import SecurityReport
 from .token_utils import count_tokens
 from .structured import is_valid_mermaid
+from .frameworks import FRAMEWORK_NAMES
 
 logger = logging.getLogger(__name__)
+
+FRAMEWORK_OPTIONS = " | ".join(json.dumps(name) for name in FRAMEWORK_NAMES)
 
 FRAMEWORK_PROBE_QUERIES = [
     "security vulnerability weakness misconfiguration",
@@ -62,7 +65,7 @@ Respond with a single JSON object matching exactly this shape:
       "description": string,
       "evidence": string,
       "source_file": string or null,
-      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | null,
+      "framework": """ + FRAMEWORK_OPTIONS + """ | null,
       "control_id": string or null,
       "remediation": string
     }
@@ -132,7 +135,7 @@ Respond with a single JSON object matching exactly this shape:
       "description": string,
       "evidence": string,
       "source_file": string or null,
-      "framework": "NIST_CSF" | "OWASP_TOP10" | "CIS_CONTROLS" | null,
+      "framework": """ + FRAMEWORK_OPTIONS + """ | null,
       "control_id": string or null,
       "remediation": string
     }

@@ -1,8 +1,9 @@
 from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
+from ..frameworks import FRAMEWORK_NAMES
 
 SeverityLevel = Literal["Critical", "High", "Medium", "Low", "Informational"]
-FrameworkName = Literal["NIST_CSF", "OWASP_TOP10", "CIS_CONTROLS"]
+FrameworkName = Literal[tuple(FRAMEWORK_NAMES)]
 
 
 class Finding(BaseModel):
