@@ -302,13 +302,14 @@ def _extract_json_text(raw: str) -> str:
     return text
 
 
-def _complete(llm, messages, temperature, max_tokens, stream=False):
+def _complete(llm, messages, temperature, max_tokens, stream=False, json_mode=False):
     return llm.create_chat_completion(
         messages=messages,
         max_tokens=max_tokens,
         temperature=temperature,
         stop=_STOP_TOKENS,
         stream=stream,
+        response_format={"type": "json_object"} if json_mode else None,
     )
 
 
@@ -324,10 +325,17 @@ async def chat(
     # Resolve the default outside the executor closure: assigning to
     # max_tokens inside run() would make it a closure-local name and the
     # first read would raise UnboundLocalError.
-    limit = max_tokens if max_tokens is not None else (3072 if json_mode else 2048)
+    limit = max_tokens if max_tokens is not None else (5120 if json_mode else 2048)
 
     def run() -> str:
-        out = _complete(llm, messages, temperature, limit)
+        out = _complete(llm, messages, temperature, limit, json_mode=json_mode)
+        if json_mode:
+            logger.info(
+                "JSON generation: finish_reason=%s, usage=%s, max_tokens=%s",
+                out["choices"][0].get("finish_reason"),
+                out.get("usage"),
+                limit,
+            )
         content = out["choices"][0]["message"].get("content", "") or ""
         content = _clean(content)
         if json_mode:

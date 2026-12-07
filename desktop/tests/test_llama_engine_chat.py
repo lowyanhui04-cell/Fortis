@@ -19,8 +19,13 @@ class _FakeLLM:
     def __init__(self, record: list):
         self._record = record
 
-    def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False):
-        self._record.append({"max_tokens": max_tokens, "temperature": temperature, "stream": stream})
+    def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False, response_format=None):
+        self._record.append({
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "stream": stream,
+            "response_format": response_format,
+        })
         return {"choices": [{"message": {"content": "ok"}}]}
 
 
@@ -35,11 +40,13 @@ def fake_model(monkeypatch):
 def test_default_plain_chat_uses_2048(fake_model):
     asyncio.run(llama_engine.chat([{"role": "user", "content": "hi"}]))
     assert fake_model[0]["max_tokens"] == 2048
+    assert fake_model[0]["response_format"] is None
 
 
-def test_default_json_mode_uses_3072(fake_model):
+def test_default_json_mode_uses_5120(fake_model):
     asyncio.run(llama_engine.chat([{"role": "user", "content": "hi"}], json_mode=True))
-    assert fake_model[0]["max_tokens"] == 3072
+    assert fake_model[0]["max_tokens"] == 5120
+    assert fake_model[0]["response_format"] == {"type": "json_object"}
 
 
 def test_explicit_max_tokens_is_passed_through(fake_model):
@@ -56,7 +63,7 @@ def test_json_mode_content_is_extracted(fake_model):
     payload = "Sure! ```json\n" + '{"ok": true}' + "\n```"
 
     class _JsonLLM:
-        def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False):
+        def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False, response_format=None):
             return {"choices": [{"message": {"content": payload}}]}
 
     llama_engine._STATE["model"] = _JsonLLM()
@@ -68,7 +75,7 @@ def test_reasoning_fences_are_stripped(fake_model):
     payload = THINK_OPEN + " pondering hard " + THINK_CLOSE + "\nThe answer is 42."
 
     class _ReasoningLLM:
-        def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False):
+        def create_chat_completion(self, messages, max_tokens, temperature, stop, stream=False, response_format=None):
             return {"choices": [{"message": {"content": payload}}]}
 
     llama_engine._STATE["model"] = _ReasoningLLM()
