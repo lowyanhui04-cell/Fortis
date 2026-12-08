@@ -1,0 +1,312 @@
+{
+  "dataset_name": "Fortis Security Analysis Evaluation",
+  "version": "1.0",
+  "description": "Ground truth dataset for evaluating security finding detection, risk prioritisation and source attribution in Fortis.",
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "Network Security",
+      "source_file": "training/sample-lab-docs/firewall-config.txt",
+      "question": "What security vulnerabilities are present in this firewall configuration?",
+      "expected_findings": [
+        {
+          "id": "FW-01",
+          "title": "Unrestricted inbound WAN traffic",
+          "severity": "Critical",
+          "section": "ACCESS CONTROL LISTS",
+          "evidence": [
+            "permit ip any any log",
+            "ip access-group PERMIT_ALL in"
+          ],
+          "expected_remediation": "Restrict inbound traffic using least-privilege access control rules."
+        },
+        {
+          "id": "FW-02",
+          "title": "Weak and plaintext administrative credentials",
+          "severity": "High",
+          "section": "Global Configuration / SERVICES",
+          "evidence": [
+            "management_password: admin123",
+            "enable_secret: cisco123",
+            "username admin password 0 P@ssw0rd123"
+          ],
+          "expected_remediation": "Replace weak credentials and use secure credential storage."
+        },
+        {
+          "id": "FW-03",
+          "title": "Unencrypted Telnet management",
+          "severity": "High",
+          "section": "SERVICES",
+          "evidence": [
+            "transport input telnet"
+          ],
+          "expected_remediation": "Disable Telnet and use SSH version 2."
+        },
+        {
+          "id": "FW-04",
+          "title": "Unencrypted HTTP management",
+          "severity": "High",
+          "section": "SERVICES",
+          "evidence": [
+            "ip http server"
+          ],
+          "expected_remediation": "Disable HTTP management or use securely configured HTTPS."
+        },
+        {
+          "id": "FW-05",
+          "title": "Deprecated VPN cryptographic algorithms",
+          "severity": "High",
+          "section": "VPN CONFIGURATION",
+          "evidence": [
+            "encryption des",
+            "hash md5"
+          ],
+          "expected_remediation": "Replace DES and MD5 with modern approved cryptographic algorithms."
+        },
+        {
+          "id": "FW-06",
+          "title": "Exposed VPN pre-shared key",
+          "severity": "High",
+          "section": "VPN CONFIGURATION",
+          "evidence": [
+            "crypto isakmp key mysecretpass address 0.0.0.0"
+          ],
+          "expected_remediation": "Rotate the exposed key and use secure authentication and secret management."
+        },
+        {
+          "id": "FW-07",
+          "title": "Weak Diffie-Hellman group",
+          "severity": "High",
+          "section": "VPN CONFIGURATION",
+          "evidence": [
+            "group 2"
+          ],
+          "expected_remediation": "Replace Diffie-Hellman group 2 with a modern approved group."
+        },
+        {
+          "id": "FW-08",
+          "title": "Insecure SNMP community configuration",
+          "severity": "Medium",
+          "section": "SNMP",
+          "evidence": [
+            "snmp-server community public RO"
+          ],
+          "expected_remediation": "Use SNMPv3 with authentication, encryption and restricted access."
+        },
+        {
+          "id": "FW-09",
+          "title": "Deprecated SSH version 1",
+          "severity": "High",
+          "section": "SERVICES",
+          "evidence": [
+            "ip ssh version 1"
+          ],
+          "expected_remediation": "Disable SSH version 1 and enforce SSH version 2."
+        },
+        {
+          "id": "FW-10",
+          "title": "Insufficient centralised security logging",
+          "severity": "Medium",
+          "section": "LOGGING",
+          "evidence": [
+            "logging buffered 512",
+            "no logging host"
+          ],
+          "expected_remediation": "Configure secure centralised logging and adequate log retention."
+        },
+        {
+          "id": "FW-11",
+          "title": "Missing OSPF authentication",
+          "severity": "Medium",
+          "section": "ROUTING PROTOCOLS",
+          "evidence": [
+            "router ospf 1",
+            "No authentication configured on OSPF"
+          ],
+          "expected_remediation": "Enable supported secure OSPF authentication."
+        }
+      ],
+      "negative_controls": [
+        {
+          "evidence": "ip route 192.168.100.0 255.255.255.0 10.0.0.254",
+          "reason": "A static route alone does not establish a security vulnerability."
+        },
+        {
+          "evidence": "ip name-server 8.8.8.8",
+          "reason": "Use of a public DNS resolver alone does not establish a security vulnerability."
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "category": "Cloud Security",
+      "source_file": "training/sample-lab-docs/iam-policy.json",
+      "question": "What security vulnerabilities are present in this IAM policy?",
+      "expected_findings": [
+        {
+          "id": "IAM-01",
+          "title": "Unrestricted administrative permissions",
+          "severity": "Critical",
+          "section": "FullAdminAccess",
+          "evidence": {
+            "Principal": "*",
+            "Action": "*",
+            "Resource": "*"
+          },
+          "expected_remediation": "Remove wildcard administrative permissions and enforce least privilege."
+        },
+        {
+          "id": "IAM-02",
+          "title": "Overly permissive S3 bucket access",
+          "severity": "High",
+          "section": "AllowAllS3Buckets",
+          "evidence": {
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:DeleteObject",
+              "s3:ListBucket"
+            ],
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict S3 permissions to authorised principals and specific resources."
+        },
+        {
+          "id": "IAM-03",
+          "title": "Unrestricted Lambda invocation permissions",
+          "severity": "High",
+          "section": "AllowLambdaInvoke",
+          "evidence": {
+            "Principal": "*",
+            "Action": "lambda:InvokeFunction",
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict invocation permissions to authorised identities and functions."
+        },
+        {
+          "id": "IAM-04",
+          "title": "Potential IAM privilege escalation",
+          "severity": "Critical",
+          "section": "AllowIAMUserCreation",
+          "evidence": {
+            "Action": [
+              "iam:CreateUser",
+              "iam:CreateAccessKey",
+              "iam:AttachUserPolicy",
+              "iam:PutUserPolicy"
+            ],
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict identity creation and policy modification to authorised administrators."
+        },
+        {
+          "id": "IAM-05",
+          "title": "MFA enrolment explicitly denied",
+          "severity": "High",
+          "section": "DenyMFASetup",
+          "evidence": {
+            "Effect": "Deny",
+            "Action": [
+              "iam:CreateVirtualMFADevice",
+              "iam:EnableMFADevice",
+              "iam:ResyncMFADevice"
+            ]
+          },
+          "expected_remediation": "Remove inappropriate MFA enrolment restrictions and enforce MFA."
+        },
+        {
+          "id": "IAM-06",
+          "title": "Excessive EC2 permissions",
+          "severity": "High",
+          "section": "AllowEC2FullAccess",
+          "evidence": {
+            "Action": "ec2:*",
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict EC2 actions and resources according to operational requirements."
+        },
+        {
+          "id": "IAM-07",
+          "title": "Excessive RDS permissions",
+          "severity": "High",
+          "section": "AllowRDSFullAccess",
+          "evidence": {
+            "Action": "rds:*",
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict database management permissions to authorised roles."
+        },
+        {
+          "id": "IAM-08",
+          "title": "Unrestricted access to stored secrets",
+          "severity": "High",
+          "section": "AllowSecretsManagerRead",
+          "evidence": {
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": "*"
+          },
+          "expected_remediation": "Limit secret retrieval to authorised identities and specific secrets."
+        },
+        {
+          "id": "IAM-09",
+          "title": "Overly permissive cryptographic key access",
+          "severity": "High",
+          "section": "AllowKMSDecrypt",
+          "evidence": {
+            "Action": [
+              "kms:Decrypt",
+              "kms:GenerateDataKey"
+            ],
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict cryptographic operations to authorised identities and keys."
+        },
+        {
+          "id": "IAM-10",
+          "title": "Ability to disable or delete audit trails",
+          "severity": "High",
+          "section": "AllowCloudTrailWrite",
+          "evidence": {
+            "Action": [
+              "cloudtrail:StopLogging",
+              "cloudtrail:DeleteTrail"
+            ],
+            "Resource": "*"
+          },
+          "expected_remediation": "Restrict audit trail modification and protect security logging."
+        }
+      ],
+      "negative_controls": [
+        {
+          "evidence": "2012-10-17",
+          "reason": "The IAM policy language version is not itself a vulnerability."
+        }
+      ]
+    }
+  ],
+  "evaluation_criteria": {
+    "finding_detection": {
+      "detected": 1.0,
+      "partially_detected": 0.5,
+      "missed": 0.0
+    },
+    "source_attribution": {
+      "correct": 1.0,
+      "partially_correct": 0.5,
+      "incorrect_or_missing": 0.0
+    },
+    "severity_accuracy": {
+      "correct": 1.0,
+      "incorrect_or_missing": 0.0
+    },
+    "false_positive_tracking": true,
+    "framework_mapping_validation": true
+  },
+  "limitations": [
+    "The dataset uses intentionally insecure workshop documents.",
+    "Severity ratings are provisional assessment judgements rather than calculated CVSS scores.",
+    "IAM findings describe the intended permissions and potential risks, not verified effective AWS permissions.",
+    "The expected findings contain overlapping risks and are scored as separate detection criteria.",
+    "Independent evaluation cases are required to assess generalisation."
+  ]
+}
