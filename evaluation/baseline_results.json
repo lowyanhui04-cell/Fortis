@@ -1,0 +1,260 @@
+{
+  "evaluation_name": "Fortis Security Analysis Baseline",
+  "dataset_version": "1.0",
+  "evaluation_stage": "before_enhancement",
+  "baseline_commit": "7ea4328",
+  "environment": {
+    "operating_system": "Windows 11",
+    "python_version": "3.11.0",
+    "model": "Qwen3.5-2B-Q4_K_M.gguf",
+    "mode": "general",
+    "inference_device": "CPU",
+    "rag_level": "standard",
+    "chunk_size_tokens": 500,
+    "chunk_overlap_tokens": 75,
+    "top_k_user_doc": 6,
+    "top_k_framework": 4,
+    "rerank_candidate_multiplier": 4,
+    "rerank_backend": "sentence-transformers"
+  },
+  "scoring": {
+    "detected": 1.0,
+    "partially_detected": 0.5,
+    "missed": 0.0,
+    "severity_correct": 1.0,
+    "severity_incorrect_or_missing": 0.0
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "category": "Network Security",
+      "source_file": "firewall-config.txt",
+      "question": "What security vulnerabilities are present in this firewall configuration?",
+      "indexed_chunks": 2,
+      "functional_result": "passed",
+      "findings": [
+        {
+          "id": "FW-01",
+          "detection_score": 1.0,
+          "expected_severity": "Critical",
+          "actual_severity": "High",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-02",
+          "detection_score": 0.0,
+          "expected_severity": "High",
+          "actual_severity": null,
+          "severity_score": 0
+        },
+        {
+          "id": "FW-03",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-04",
+          "detection_score": 0.0,
+          "expected_severity": "High",
+          "actual_severity": null,
+          "severity_score": 0
+        },
+        {
+          "id": "FW-05",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-06",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-07",
+          "detection_score": 0.0,
+          "expected_severity": "High",
+          "actual_severity": null,
+          "severity_score": 0
+        },
+        {
+          "id": "FW-08",
+          "detection_score": 0.0,
+          "expected_severity": "Medium",
+          "actual_severity": null,
+          "severity_score": 0
+        },
+        {
+          "id": "FW-09",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-10",
+          "detection_score": 1.0,
+          "expected_severity": "Medium",
+          "actual_severity": "Informational",
+          "severity_score": 0
+        },
+        {
+          "id": "FW-11",
+          "detection_score": 0.0,
+          "expected_severity": "Medium",
+          "actual_severity": null,
+          "severity_score": 0
+        }
+      ],
+      "summary": {
+        "expected_findings": 11,
+        "detected": 6,
+        "partially_detected": 0,
+        "missed": 5,
+        "weighted_detection_score": 6.0,
+        "weighted_detection_rate_percent": 54.55,
+        "severity_correct": 0,
+        "severity_accuracy_percent": 0.0
+      },
+      "observations": [
+        "Five expected security findings were missed.",
+        "The unrestricted inbound WAN ACL was rated below the expected severity.",
+        "MITRE ATT&CK T1203 was referenced without sufficient supporting evidence.",
+        "AES256-SHA was incorrectly described as a key exchange algorithm.",
+        "The NAT ACL finding was classified as a potential false positive requiring further context.",
+        "Source attribution included configuration excerpts but lacked consistent section references."
+      ],
+      "evidence_reference": "106A-106D"
+    },
+    {
+      "id": "TC-002",
+      "category": "Cloud Security",
+      "source_file": "iam-policy.json",
+      "question": "What security vulnerabilities are present in this IAM policy?",
+      "indexed_chunks": 2,
+      "functional_result": "passed",
+      "findings": [
+        {
+          "id": "IAM-01",
+          "detection_score": 1.0,
+          "expected_severity": "Critical",
+          "actual_severity": "Critical",
+          "severity_score": 1
+        },
+        {
+          "id": "IAM-02",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "High",
+          "severity_score": 1
+        },
+        {
+          "id": "IAM-03",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "High / Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-04",
+          "detection_score": 0.0,
+          "expected_severity": "Critical",
+          "actual_severity": null,
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-05",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Medium / Informational",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-06",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-07",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-08",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-09",
+          "detection_score": 0.5,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        },
+        {
+          "id": "IAM-10",
+          "detection_score": 1.0,
+          "expected_severity": "High",
+          "actual_severity": "Critical",
+          "severity_score": 0
+        }
+      ],
+      "summary": {
+        "expected_findings": 10,
+        "detected": 8,
+        "partially_detected": 1,
+        "missed": 1,
+        "weighted_detection_score": 8.5,
+        "weighted_detection_rate_percent": 85.0,
+        "severity_correct": 2,
+        "severity_accuracy_percent": 20.0
+      },
+      "observations": [
+        "Excessive IAM user creation permissions were missed.",
+        "KMS decryption was identified but GenerateDataKey permissions were omitted.",
+        "The MFA finding contained inconsistent severity ratings.",
+        "MITRE ATT&CK T1203 was incorrectly applied to the IAM policy.",
+        "CIS Control 7 was incorrectly described as access control management.",
+        "Source attribution included the document name and specific statement identifiers."
+      ],
+      "evidence_reference": "108A-108D"
+    }
+  ],
+  "overall_summary": {
+    "total_test_cases": 2,
+    "functional_tests_passed": 2,
+    "expected_findings": 21,
+    "detected": 14,
+    "partially_detected": 1,
+    "missed": 6,
+    "weighted_detection_score": 14.5,
+    "weighted_detection_rate_percent": 69.05,
+    "severity_correct": 2,
+    "severity_accuracy_percent": 9.52
+  },
+  "limitations": [
+    "Each test case was executed once.",
+    "The results were manually assessed against the evaluation dataset.",
+    "Severity ratings are provisional assessment judgements rather than calculated CVSS scores.",
+    "Grouped findings inherit their parent severity unless conflicting ratings are present.",
+    "Missing or inconsistent severity ratings receive zero points.",
+    "The dataset contains overlapping security risks.",
+    "The source documents are existing Fortis workshop samples.",
+    "IAM findings describe potential permission risks rather than verified effective AWS permissions.",
+    "Source attribution and framework mapping were assessed qualitatively.",
+    "False positive observations require additional contextual validation.",
+    "The recorded environment must be verified against the actual application runtime before comparative testing.",
+    "The results do not establish general model accuracy."
+  ]
+}
