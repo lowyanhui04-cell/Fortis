@@ -355,10 +355,21 @@ async def chat_stream(
 
     def run():
         try:
-            stream = _complete(llm, messages, temperature, 2048, stream=True)
+            limit = 4096
+            stream = _complete(llm, messages, temperature, limit, stream=True)
             in_reasoning = False
             for part in stream:
-                delta = part["choices"][0].get("delta", {})
+                choice = part["choices"][0]
+                finish_reason = choice.get("finish_reason")
+
+                if finish_reason is not None:
+                    logger.info(
+                        "Chat streaming: finish_reason=%s, max_tokens=%s",
+                        finish_reason,
+                        limit,
+                    )
+
+                delta = choice.get("delta", {})
                 piece = delta.get("content") or ""
                 reasoning = delta.get("reasoning_content") or ""
                 if piece and "</think>" in piece:
