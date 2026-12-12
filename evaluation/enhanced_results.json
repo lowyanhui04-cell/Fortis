@@ -1,0 +1,418 @@
+{
+  "evaluation_name": "Enhanced Security Analysis Evaluation",
+  "dataset_version": "1.0",
+  "baseline_commit": "7ea4328",
+  "environment": {
+    "operating_system": "Windows 11",
+    "python_version": "3.11.0",
+    "model": "Qwen3.5-2B-Q4_K_M.gguf",
+    "inference_device": "CPU",
+    "context_window": 8192,
+    "rag_level": "standard",
+    "role": "general",
+    "runs_per_case": 1
+  },
+  "scoring": {
+    "detected": 1,
+    "partially_detected": 0.5,
+    "missed": 0,
+    "correct_severity": 1,
+    "incorrect_or_missing_severity": 0
+  },
+  "stages": [
+    {
+      "stage": "security_prompt_enhancement",
+      "commit": "76b8990",
+      "streaming_max_tokens": 2048,
+      "cases": [
+        {
+          "case_id": "TC-001",
+          "source_file": "firewall-config.txt",
+          "expected_findings": 11,
+          "findings": [
+            {
+              "id": "FW-01",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-02",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-03",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-04",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-05",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-06",
+              "detection_score": 0.5,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-07",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-08",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-09",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-10",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "FW-11",
+              "detection_score": 0,
+              "severity_score": 0
+            }
+          ],
+          "summary": {
+            "detected": 6,
+            "partially_detected": 1,
+            "missed": 4,
+            "weighted_detection_score": 6.5,
+            "detection_rate_percent": 59.09,
+            "severity_agreement_percent": 9.09
+          },
+          "observations": [
+            "Improved identification of weak administrative credentials.",
+            "Several distinct weaknesses were grouped under a single severity.",
+            "The response incorrectly treated a static route as a security weakness.",
+            "Unsupported framework mappings remained."
+          ],
+          "evidence": [
+            "118A",
+            "118B onwards"
+          ]
+        },
+        {
+          "case_id": "TC-002",
+          "source_file": "iam-policy.json",
+          "expected_findings": 10,
+          "findings": [
+            {
+              "id": "IAM-01",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-02",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-03",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-04",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-05",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-06",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-07",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-08",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-09",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-10",
+              "detection_score": 1,
+              "severity_score": 1
+            }
+          ],
+          "summary": {
+            "detected": 8,
+            "partially_detected": 0,
+            "missed": 2,
+            "weighted_detection_score": 8,
+            "detection_rate_percent": 80.0,
+            "severity_agreement_percent": 40.0
+          },
+          "observations": [
+            "Severity agreement improved compared with the baseline.",
+            "Wildcard permissions were grouped into a single finding.",
+            "IAM user creation and KMS permissions were not adequately identified."
+          ],
+          "evidence": [
+            "119A",
+            "119B onwards"
+          ]
+        }
+      ],
+      "overall_summary": {
+        "expected_findings": 21,
+        "detected": 14,
+        "partially_detected": 1,
+        "missed": 6,
+        "weighted_detection_score": 14.5,
+        "detection_rate_percent": 69.05,
+        "correct_severity_count": 5,
+        "severity_agreement_percent": 23.81
+      }
+    },
+    {
+      "stage": "streaming_token_enhancement",
+      "commit": "a714db6",
+      "streaming_max_tokens": 4096,
+      "completion_diagnostics": {
+        "previous_token_limit": 2048,
+        "previous_finish_reason": "length",
+        "enhanced_token_limit": 4096,
+        "enhanced_finish_reason": "stop",
+        "diagnostic_case": "TC-002",
+        "evidence": [
+          "122",
+          "125A"
+        ]
+      },
+      "cases": [
+        {
+          "case_id": "TC-001",
+          "source_file": "firewall-config.txt",
+          "expected_findings": 11,
+          "findings": [
+            {
+              "id": "FW-01",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-02",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-03",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-04",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-05",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-06",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-07",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-08",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "FW-09",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "FW-10",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "FW-11",
+              "detection_score": 0,
+              "severity_score": 0
+            }
+          ],
+          "summary": {
+            "detected": 7,
+            "partially_detected": 0,
+            "missed": 4,
+            "weighted_detection_score": 7,
+            "detection_rate_percent": 63.64,
+            "severity_agreement_percent": 18.18
+          },
+          "completion_diagnostics": {
+            "max_tokens": 4096,
+            "finish_reason": "stop",
+            "evidence": "130H"
+          },
+          "observations": [
+            "The response completed normally without token-limit truncation.",
+            "Insecure SNMP configuration and exposed VPN credentials were identified.",
+            "Weak administrative credentials, HTTP, weak DH group and missing OSPF authentication were missed.",
+            "A normal static route was incorrectly classified as a vulnerability.",
+            "Some framework references and remediation commands were inaccurate.",
+            "POODLE and BEAST were incorrectly associated with SSH version 1."
+          ],
+          "evidence": [
+            "130A",
+            "130B",
+            "130C",
+            "130D",
+            "130E",
+            "130F",
+            "130G",
+            "130H"
+          ]
+        },
+        {
+          "case_id": "TC-002",
+          "source_file": "iam-policy.json",
+          "expected_findings": 10,
+          "findings": [
+            {
+              "id": "IAM-01",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-02",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-03",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-04",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-05",
+              "detection_score": 1,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-06",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-07",
+              "detection_score": 0,
+              "severity_score": 0
+            },
+            {
+              "id": "IAM-08",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-09",
+              "detection_score": 1,
+              "severity_score": 1
+            },
+            {
+              "id": "IAM-10",
+              "detection_score": 1,
+              "severity_score": 1
+            }
+          ],
+          "summary": {
+            "detected": 8,
+            "partially_detected": 0,
+            "missed": 2,
+            "weighted_detection_score": 8,
+            "detection_rate_percent": 80.0,
+            "severity_agreement_percent": 60.0
+          },
+          "observations": [
+            "The response completed normally without reaching the configured token limit.",
+            "IAM user creation and KMS permissions were identified.",
+            "EC2 and RDS permissions were missed.",
+            "Findings included more structured evidence and remediation.",
+            "Some framework mappings and permission descriptions remained inaccurate.",
+            "Detection rate did not improve despite the larger token budget."
+          ],
+          "evidence": [
+            "125B",
+            "125C",
+            "125D",
+            "125E",
+            "125F",
+            "125G",
+            "125H"
+          ]
+        }
+      ],
+      "regression_testing": {
+        "passed": 261,
+        "failed": 0,
+        "warnings": 2,
+        "execution_time_seconds": 18.09,
+        "evidence": "126"
+      },
+      "evaluation_status": "completed",
+      "pending_cases": [],
+      "overall_summary": {
+        "expected_findings": 21,
+        "detected": 15,
+        "partially_detected": 0,
+        "missed": 6,
+        "weighted_detection_score": 15,
+        "detection_rate_percent": 71.43,
+        "correct_severity_count": 8,
+        "severity_agreement_percent": 38.1
+      }
+    }
+  ],
+  "limitations": [
+    "Results are based on single-run manual evaluation.",
+    "Model output may vary between repeated runs.",
+    "Grouped findings required manual severity interpretation.",
+    "Severity agreement uses all expected findings as the denominator.",
+    "Source attribution and false positives were not fully quantified.",
+    "Generation latency was not measured.",
+    "The existing regression suite does not directly assert the new streaming token limit or completion logging.",
+    "A larger output budget may reduce available context capacity for long inputs.",
+    "Normal response completion does not guarantee complete or accurate security analysis."
+  ]
+}
