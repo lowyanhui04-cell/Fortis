@@ -1,0 +1,72 @@
+{
+  "dataset_id": "SOC-2026-001",
+  "version": "1.0",
+  "source_file": "soc-incident-001.txt",
+  "dataset_type": "synthetic",
+  "expected_suspicious_indicators": {
+    "ipv4": [
+      "203.0.113.45",
+      "198.51.100.27"
+    ],
+    "domain": [
+      "account-verification.example",
+      "update-service.example",
+      "cdn-sync.example"
+    ],
+    "url": [
+      "https://account-verification.example/login",
+      "https://update-service.example/download/payload.exe"
+    ],
+    "email": [
+      "support@account-verification.example"
+    ],
+    "sha256": [
+      "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    ],
+    "md5": [
+      "5d41402abc4b2a76b9719d911017c592"
+    ]
+  },
+  "negative_controls": {
+    "ipv4": [
+      "192.168.10.1",
+      "192.168.10.25",
+      "8.8.8.8"
+    ],
+    "domain": [
+      "intranet.company.example",
+      "company.example"
+    ],
+    "email": [
+      "helpdesk@company.example"
+    ]
+  },
+  "duplicate_indicators": [
+    "203.0.113.45"
+  ],
+  "evaluation_metrics": [
+    "precision",
+    "recall",
+    "f1_score",
+    "false_positive_rate",
+    "duplicate_handling"
+  ],
+  "summary": {
+    "expected_suspicious_indicators": 10,
+    "negative_controls": 6,
+    "unique_indicator_count": 16
+  },
+  "evaluation_rules": [
+    "Extract indicators from the source document.",
+    "Extract domains from URLs and email addresses.",
+    "Count each unique indicator once per indicator type.",
+    "Distinguish suspicious indicators from legitimate activity.",
+    "Do not classify extracted indicators as confirmed malicious without supporting evidence."
+  ],
+  "limitations": [
+    "All incident events are fictional.",
+    "The dataset was created with AI assistance.",
+    "Suspicious labels represent simulated investigation context rather than verified malicious activity.",
+    "The dataset does not represent the full diversity of real-world threat intelligence."
+  ]
+}

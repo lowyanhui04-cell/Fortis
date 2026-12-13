@@ -1,0 +1,93 @@
+SOC Incident Investigation Report
+
+Incident ID: SOC-2026-001
+Incident Type: Suspected Phishing and Malware Infection
+Classification: Synthetic Security Evaluation Dataset
+Environment: Simulated Enterprise Network
+
+1. Incident Overview
+
+A security monitoring system detected suspicious activity
+on an employee workstation following the receipt of a
+phishing email. The SOC initiated an investigation to
+identify potentially malicious indicators and assess
+the scope of the incident.
+
+2. Phishing Email Analysis
+
+The employee received an email from:
+
+support@account-verification.example
+
+The email contained the following suspicious URL:
+
+https://account-verification.example/login
+
+The employee downloaded an attachment named:
+
+invoice_update.exe
+
+3. Endpoint Investigation
+
+The endpoint monitoring system recorded the execution
+of invoice_update.exe.
+
+The suspicious executable had the following SHA-256 hash:
+
+9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+
+A second suspicious file named updater.dll was identified
+with the following MD5 hash:
+
+5d41402abc4b2a76b9719d911017c592
+
+4. Network Investigation
+
+The affected workstation established suspicious
+outbound connections to:
+
+203.0.113.45
+198.51.100.27
+
+DNS monitoring identified queries to:
+
+update-service.example
+cdn-sync.example
+
+The following suspicious URL was also observed:
+
+https://update-service.example/download/payload.exe
+
+Repeated connections to 203.0.113.45 were recorded
+during the investigation.
+
+5. Legitimate Network Activity
+
+The following indicators were verified as legitimate
+within the simulated environment:
+
+Internal DNS server: 192.168.10.1
+Internal workstation: 192.168.10.25
+Corporate portal: intranet.company.example
+Corporate email: helpdesk@company.example
+Approved DNS resolver: 8.8.8.8
+
+These indicators should not be classified as malicious
+solely because they appear in the incident report.
+
+6. Investigation Limitations
+
+The suspicious indicators require further investigation.
+Their presence does not independently establish
+malicious ownership or confirmed compromise.
+
+All incident events are fictional. Example domains,
+documentation-range IP addresses and illustrative hash
+values are used for controlled security evaluation.
+
+7. Recommended Response
+
+Isolate the affected workstation, preserve relevant
+evidence, investigate suspicious network connections,
+review endpoint activity and validate extracted
+indicators before implementing blocking actions.
