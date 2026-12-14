@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from .. import rag, store
 from .. import report_intent as ri
+from ..ioc_workflow import is_ioc_request, build_ioc_reply
 from ..config import settings
 from ..condense import condense_query
 from ..rag import ROLE_PRESETS
@@ -74,6 +75,12 @@ async def chat_endpoint(req: ChatRequest):
         reply = ri.format_report_reply(result, ri.is_stub_backend())
         await _persist_turn(req.engagement_id, req.message, reply)
         return {"reply": reply}
+    if is_ioc_request(req.message):
+        reply = build_ioc_reply(req.engagement_id)
+        await _persist_turn(
+            req.engagement_id, req.message, reply
+        )
+        return {"reply": reply}
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)
@@ -110,6 +117,18 @@ async def chat_stream_endpoint(req: ChatRequest):
         async def generator():
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
+    if is_ioc_request(req.message):
+        reply = build_ioc_reply(req.engagement_id)
+        await _persist_turn(
+            req.engagement_id, req.message, reply
+        )
+
+        async def ioc_generator():
+            yield reply
+
+        return StreamingResponse(
+            ioc_generator(), media_type="text/plain"
+        )
     role = req.role if req.role in ROLE_PRESETS else None
     retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
     intent = detect_structured_output_request(req.message)

@@ -239,12 +239,31 @@ class Orchestrator:
         notes = [self.ingest_file(p, engagement_id) for p in attachment_paths or []]
         upload_note = "\n".join(n for n in notes if n)
 
-        if not upload_note and not is_cybersecurity_related(user_text):
+        from core.ioc_workflow import (
+            is_ioc_request, build_ioc_reply
+        )
+
+        ioc_requested = is_ioc_request(user_text)
+
+        if (
+            not upload_note
+            and not ioc_requested
+            and not is_cybersecurity_related(user_text)
+        ):
             return {"kind": "offtopic", "text": _OFF_TOPIC_RESPONSE}
 
         fmt = detect_report_request(user_text)
         if fmt:
             return {"kind": "report", "text": self.generate_report(engagement_id, fmt, user_text)}
+
+        if ioc_requested:
+            reply = build_ioc_reply(engagement_id)
+
+            return {
+                "kind": "chat",
+                "text": reply,
+                "upload_note": upload_note,
+            }
 
         intent = detect_structured_output_request(user_text)
         if intent:

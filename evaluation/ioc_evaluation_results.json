@@ -1,0 +1,116 @@
+{
+    "evaluation_name": "IOC Extraction Evaluation",
+    "dataset_id": "SOC-2026-001",
+    "test_case": "TC-003",
+    "evaluation_scope": "Candidate indicator extraction",
+    "overall": {
+        "expected": 16,
+        "observed": 16,
+        "true_positives": 16,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "unexpected_indicators": [],
+        "missed_indicators": []
+    },
+    "per_indicator_type": {
+        "domain": {
+            "expected": 5,
+            "observed": 5,
+            "true_positives": 5,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        },
+        "email": {
+            "expected": 2,
+            "observed": 2,
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        },
+        "ipv4": {
+            "expected": 5,
+            "observed": 5,
+            "true_positives": 5,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        },
+        "md5": {
+            "expected": 1,
+            "observed": 1,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        },
+        "sha256": {
+            "expected": 1,
+            "observed": 1,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        },
+        "url": {
+            "expected": 2,
+            "observed": 2,
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "unexpected_indicators": [],
+            "missed_indicators": []
+        }
+    },
+    "suspicious_indicators_recovered": 10,
+    "suspicious_indicators_expected": 10,
+    "legitimate_indicators_recovered": 6,
+    "legitimate_indicators_expected": 6,
+    "duplicate_output_entries": 0,
+    "duplicate_ip_reported_once": true,
+    "source_attribution_coverage": 1.0,
+    "analyst_guidance_displayed": true,
+    "malicious_classification_false_positive_rate": null,
+    "evidence": [
+        "144A_SOC_Incident_Document_Upload.png",
+        "144B_IOC_Extraction_Response.png",
+        "144C_IOC_Extraction_Response.png",
+        "144D_IOC_Extraction_Response.png"
+    ],
+    "limitations": [
+        "Observed results were manually transcribed from the desktop application screenshots.",
+        "Evaluation uses one synthetic SOC incident report.",
+        "Candidate indicator extraction does not establish malicious status.",
+        "End-to-end execution latency was not measured.",
+        "Legitimate indicators are valid extraction targets.",
+        "Malicious classification false positive rate is not applicable because no classifier is implemented.",
+        "Results do not establish generalisation to unseen real-world incident reports."
+    ]
+}

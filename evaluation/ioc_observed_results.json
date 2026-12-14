@@ -1,0 +1,58 @@
+{
+    "test_case": "TC-003",
+    "dataset_id": "SOC-2026-001",
+    "evaluation_type": "Desktop application functional evaluation",
+    "source_file": "soc-incident-001.txt",
+    "question": "Extract all IOCs from the uploaded incident report.",
+    "documents_analysed": 1,
+    "indexed_chunks": 2,
+    "reported_unique_indicators": 16,
+    "observed_indicators": {
+        "ipv4": [
+            "192.168.10.1",
+            "192.168.10.25",
+            "198.51.100.27",
+            "203.0.113.45",
+            "8.8.8.8"
+        ],
+        "domain": [
+            "account-verification.example",
+            "cdn-sync.example",
+            "company.example",
+            "intranet.company.example",
+            "update-service.example"
+        ],
+        "url": [
+            "https://account-verification.example/login",
+            "https://update-service.example/download/payload.exe"
+        ],
+        "email": [
+            "helpdesk@company.example",
+            "support@account-verification.example"
+        ],
+        "sha256": [
+            "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        ],
+        "md5": [
+            "5d41402abc4b2a76b9719d911017c592"
+        ]
+    },
+    "functional_observations": {
+        "source_attributed_indicators": 16,
+        "duplicate_ip_reported_once": true,
+        "analyst_guidance_displayed": true,
+        "candidate_indicators_not_confirmed_malicious": true
+    },
+    "evidence": [
+        "144A_SOC_Incident_Document_Upload.png",
+        "144B_IOC_Extraction_Response.png",
+        "144C_IOC_Extraction_Response.png",
+        "144D_IOC_Extraction_Response.png"
+    ],
+    "limitations": [
+        "Observed results were manually transcribed from the desktop application screenshots.",
+        "Evaluation uses one synthetic SOC incident report.",
+        "Candidate indicator extraction does not establish malicious status.",
+        "End-to-end execution latency was not measured."
+    ]
+}
