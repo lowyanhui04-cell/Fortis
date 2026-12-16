@@ -1,0 +1,162 @@
+{
+  "benchmark": "Fortis LLM Inference Performance",
+  "status": "completed",
+  "timestamp_utc": "2026-12-16T09:43:27.539404+00:00",
+  "device": "device-a",
+  "requested_mode": "cpu",
+  "smoke_test": true,
+  "git_commit": "879c0d1cc790acb6effd287ab60fba8ec60c99e3",
+  "benchmark_script_sha256": "E848FB569EBD669B8BE8F612A0ED8BCA180983E8ED35D26367481259D46956BB",
+  "dataset_sha256": "CECB46530C804D942669D7225DA9F65F5128CC0C6C8BECDF8309FF4A1B9ABECC",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpu_count": 8,
+  "python_version": "3.11.0",
+  "llama_cpp_version": "0.3.38",
+  "model": {
+    "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+    "sha256": "AAF42C8B7C3CAB2BF3D69C355048D4A0EE9973D48F16C731C0520EE914699223",
+    "load_seconds": 2.5368
+  },
+  "configuration": {
+    "llm_backend": "llama",
+    "embedding_backend": "sentence-transformers",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_device": "cpu",
+    "rag_level": "standard",
+    "rerank_backend": "sentence-transformers",
+    "temperature": 0.2,
+    "n_ctx": 8192,
+    "max_output_tokens": 4096,
+    "n_threads": 8,
+    "n_batch": 512,
+    "requested_gpu_layers": 0,
+    "top_k_user_doc": 6,
+    "top_k_framework": 4,
+    "warmup_runs_per_case": 0,
+    "measured_runs_per_case": 1
+  },
+  "hardware": {
+    "vram_gb": 0.0,
+    "ram_gb": 19.7,
+    "has_nvidia": false,
+    "offload": "cpu",
+    "offload_layers": 0,
+    "backend_wheel": "cuda"
+  },
+  "cases": [
+    {
+      "case_id": "TC-001",
+      "category": "Network Security",
+      "question": "What security vulnerabilities are present in this firewall configuration?",
+      "source_file": "training/sample-lab-docs/firewall-config.txt",
+      "source_sha256": "B9FEBDEA1CF7478D83D8C3CC0473DE86937405C1BAE170AEC8FE519D9D63BDFD",
+      "engagement_id": "benchmark-tc-001",
+      "indexed_chunks": 2
+    }
+  ],
+  "runs": [
+    {
+      "case_id": "TC-001",
+      "run_number": 1,
+      "warmup": false,
+      "retrieval_seconds": 0.1433,
+      "first_visible_output_seconds": 15.537,
+      "end_to_end_first_visible_seconds": 15.6804,
+      "generation_seconds": 138.3759,
+      "total_response_seconds": 138.5192,
+      "visible_output_tokens": 1912,
+      "visible_tokens_per_second": 13.8174,
+      "response_characters": 7602,
+      "finish_reason": "stop",
+      "output_truncated": false,
+      "response": "Based on the provided excerpts from `firewall-config.txt`, I have identified multiple critical, high, and medium-severity security vulnerabilities. The configuration contains numerous hardening failures, weak cryptographic settings, and overly permissive access controls that pose significant risks to the system.\n\nHere is the systematic analysis of the identified vulnerabilities:\n\n### 1. Weak Authentication and Encryption (Critical)\n**Finding:** The firewall uses weak cryptographic algorithms and pre-shared keys for VPN and SSH, and the management password is hardcoded in plaintext.\n*   **Evidence:**\n    *   **File:** `firewall-config.txt`\n    *   **Section:** `! ---- VPN CONFIGURATION ----`\n    *   **Configuration:**\n        ```text\n        crypto isakmp policy 10\n         encryption des\n         hash md5\n         authentication pre-share\n        ```\n    *   **Section:** `! ---- SERVICES ----`\n    *   **Configuration:**\n        ```text\n        line vty 0 4\n         transport input telnet\n         login local\n        ```\n        ```text\n        username admin password 0 P@ssw0rd123\n        ```\n*   **Severity:** **Critical**\n*   **Risk:**\n    *   **Encryption:** DES (Data Encryption Standard) is cryptographically broken and vulnerable to brute-force attacks. MD5 is considered weak for hashing and is susceptible to collision attacks. Pre-shared keys (PSK) are insecure for multi-site deployments as they are static and easily compromised.\n    *   **Authentication:** Telnet transmits credentials in plaintext, exposing usernames and passwords to network sniffing.\n    *   **Management:** The `management_password` (`admin123`) and `enable_secret` (`cisco123`) are hardcoded in the configuration file, meaning they are exposed in the source code and can be easily discovered by attackers scanning the repository.\n*   **Remediation:**\n    *   **VPN:** Upgrade `encryption` to AES-256 and `hash` to SHA-256. Remove the pre-shared key and implement IPsec or strong mutual authentication.\n    *   **Telnet:** Disable Telnet entirely on the VTY lines. Configure SSH for all remote management access.\n    *   **Passwords:** Remove hardcoded credentials from the configuration file. Use a secure secrets management tool (e.g., Hashi Vault, AWS Secrets Manager) to store `admin123` and `cisco123`.\n    *   **SSH:** Upgrade `ip ssh version` to version 2 and enable strong authentication (e.g., public key or certificate-based).\n\n### 2. Overly Permissive Access Control Lists (High)\n**Finding:** An ACL allows all inbound traffic, and the NAT ACL permits all traffic from the internal network.\n*   **Evidence:**\n    *   **File:** `firewall-config.txt`\n    *   **Section:** `! ---- ACCESS CONTROL LISTS ----`\n    *   **Configuration:**\n        ```text\n        ip access-list extended PERMIT_ALL\n         permit ip any any log\n        ```\n    *   **Section:** `! ---- NAT / PAT ----`\n    *   **Configuration:**\n        ```text\n        ip access-list extended NAT_ACL\n         permit ip 10.0.0.0 0.255.255.255 any\n         permit ip 172.16.0.0 0.255.255.255 any\n        ```\n*   **Severity:** **High**\n*   **Risk:**\n    *   **Inbound:** The `PERMIT_ALL` ACL allows any source IP to access any destination IP on the firewall. This creates a \"black hole\" where malicious traffic from the internet can reach the firewall's internal services (SSH, HTTP, etc.) without restriction.\n    *   **NAT:** The NAT ACL permits all internal traffic to pass through the NAT device, potentially exposing internal services to the internet or allowing the NAT device to act as a gateway for untrusted traffic.\n*   **Remediation:**\n    *   **ACL:** Replace `PERMIT_ALL` with specific allow rules (e.g., `permit tcp any any eq 80` for HTTP, `permit tcp any any eq 443` for HTTPS).\n    *   **NAT:** Restrict the NAT ACL to allow only specific internal subnets (e.g., `10.0.0.0/24`) to pass through the NAT device.\n\n### 3. Weak Routing and Network Segmentation (Medium)\n**Finding:** Static routes are configured without authentication, and the DMZ interface lacks proper isolation.\n*   **Evidence:**\n    *   **File:** `firewall-config.txt`\n    *   **Section:** `! ---- ROUTING ----`\n    *   **Configuration:**\n        ```text\n        ip route 0.0.0.0 0.0.0.0 203.0.113.1\n        ip route 192.168.100.0 255.255.255.0 10.0.0.254\n        ```\n*   **Severity:** **Medium**\n*   **Risk:**\n    *   **Routing:** The static route to the internal network (`192.168.100.0`) points to `10.0.0.254`. If this host is compromised or misconfigured, it could be used to route traffic to other internal networks or external backdoors.\n    *   **Segmentation:** The DMZ interface (GigabitEthernet0/2) is not explicitly configured with an access control list to restrict traffic to specific services (e.g., web servers), leaving it open to potential lateral movement.\n*   **Remediation:**\n    *   **Routing:** Ensure the host `10.0.0.254` has proper firewall rules restricting access to the internal subnet.\n    *   **DMZ:** Configure the DMZ interface with specific ACLs to allow only necessary services (e.g., HTTP/HTTPS) and deny all other traffic.\n\n### 4. Insecure Logging and Monitoring (Medium)\n**Finding:** Minimal logging is configured, and remote syslog is disabled.\n*   **Evidence:**\n    *   **File:** `firewall-config.txt`\n    *   **Section:** `! ---- LOGGING ----`\n    *   **Configuration:**\n        ```text\n        logging buffered 512\n        no logging host\n        ```\n*   **Severity:** **Medium**\n*   **Risk:**\n    *   **Visibility:** With `logging buffered 512` and `no logging host`, the firewall lacks a centralized logging server. This means security events (failed logins, suspicious connections) are not being recorded or analyzed.\n    *   **Detection:** Without centralized logs, it is difficult to correlate events across the network or detect advanced persistent threats (APTs).\n*   **Remediation:**\n    *   Configure the firewall to send logs to a centralized syslog server (e.g., `logging host <syslog-server-ip>`) or enable logging to a SIEM (Security Information and Event Management) system.\n\n### 5. Missing Network Security Controls (PCI DSS)\n**Finding:** The configuration lacks explicit network security controls for segmentation and protection of sensitive data.\n*   **Evidence:**\n    *   **File:** `firewall-config.txt`\n    *   **Context:** The configuration shows a single WAN interface (`GigabitEthernet0/0`) with no specific ACLs to restrict external access to specific services.\n*   **Severity:** **High** (Contextual to PCI DSS)\n*   **Risk:**\n    *   **PCI DSS Req1:** The configuration fails to implement network security controls to protect cardholder data. There is no explicit firewall rule to restrict external access to sensitive internal services, nor is there segmentation between the DMZ and internal networks.\n*   **Remediation:**\n    *   Implement specific ACLs to restrict external access to only necessary services (e.g., `permit tcp any any eq 80` for web, `deny all` for other ports).\n    *   Ensure the DMZ is segmented from the internal network.\n\n### Summary of Recommendations\nTo address these findings, the following actions are required:\n1.  **Immediate:** Disable Telnet, remove hardcoded passwords, and upgrade VPN crypto to AES-256.\n2.  **Short-term:** Restrict NAT and ACLs to specific subnets and services.\n3.  **Long-term:** Implement centralized logging and configure proper network segmentation to align with PCI DSS requirements.\n\n*Note: This analysis is based on the provided configuration excerpts. It does not perform live network scanning or packet capture analysis.*"
+    }
+  ],
+  "summary": {
+    "TC-001": {
+      "measured_runs": 1,
+      "truncated_runs": 0,
+      "finish_reasons": [
+        "stop"
+      ],
+      "metrics": {
+        "retrieval_seconds": {
+          "count": 1,
+          "minimum": 0.1433,
+          "maximum": 0.1433,
+          "mean": 0.1433,
+          "median": 0.1433,
+          "standard_deviation": null
+        },
+        "first_visible_output_seconds": {
+          "count": 1,
+          "minimum": 15.537,
+          "maximum": 15.537,
+          "mean": 15.537,
+          "median": 15.537,
+          "standard_deviation": null
+        },
+        "end_to_end_first_visible_seconds": {
+          "count": 1,
+          "minimum": 15.6804,
+          "maximum": 15.6804,
+          "mean": 15.6804,
+          "median": 15.6804,
+          "standard_deviation": null
+        },
+        "generation_seconds": {
+          "count": 1,
+          "minimum": 138.3759,
+          "maximum": 138.3759,
+          "mean": 138.3759,
+          "median": 138.3759,
+          "standard_deviation": null
+        },
+        "total_response_seconds": {
+          "count": 1,
+          "minimum": 138.5192,
+          "maximum": 138.5192,
+          "mean": 138.5192,
+          "median": 138.5192,
+          "standard_deviation": null
+        },
+        "visible_output_tokens": {
+          "count": 1,
+          "minimum": 1912,
+          "maximum": 1912,
+          "mean": 1912,
+          "median": 1912,
+          "standard_deviation": null
+        },
+        "visible_tokens_per_second": {
+          "count": 1,
+          "minimum": 13.8174,
+          "maximum": 13.8174,
+          "mean": 13.8174,
+          "median": 13.8174,
+          "standard_deviation": null
+        },
+        "response_characters": {
+          "count": 1,
+          "minimum": 7602,
+          "maximum": 7602,
+          "mean": 7602,
+          "median": 7602,
+          "standard_deviation": null
+        }
+      }
+    }
+  },
+  "model_selection_preservation": {
+    "before": {
+      "exists": true,
+      "sha256": "A08649DF2084182D6193E8A423A4B1BC8E1CD3C7A3987C003F500C275B82B27D"
+    },
+    "after": {
+      "exists": true,
+      "sha256": "A08649DF2084182D6193E8A423A4B1BC8E1CD3C7A3987C003F500C275B82B27D"
+    },
+    "unchanged": true
+  }
+}
