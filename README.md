@@ -127,3 +127,37 @@ fortis/
 ├── training/                  # workshop guides + lab docs
 └── openwebui/                 # Open WebUI container (optional chat UI)
 ```
+
+## Coursework 2 – Enhancements and Evaluation
+
+This project extends Fortis with improved deployment reliability, security analysis and reproducible evaluation.
+
+### Implemented Enhancements
+
+- Installation, model configuration and report generation fixes.
+- Evidence-based security analysis prompts.
+- Original synthetic SOC incident dataset.
+- Deterministic IOC extraction and chatbot integration.
+- Automated security evaluation and LLM performance benchmarking.
+- GitHub Actions continuous integration.
+
+### Key Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Weighted security finding detection | 69.05% → 71.43% |
+| Severity agreement | 9.52% → 38.10% |
+| IOC precision and recall on synthetic dataset | 100% |
+| Mean IOC processing latency | 1.94 ms |
+| Vulkan GPU inference speedup | 7.64–11.82× |
+| Passing regression tests | 239 → 312 |
+
+### Evaluation and Documentation
+
+- [Evaluation scripts and benchmark results](evaluation/)
+- [Device B benchmark environment](evaluation/device_b_benchmark_environment.md)
+- [GitHub Actions](https://github.com/lowyanhui04-cell/Fortis/actions)
+- [Coursework Report](report.pdf)
+- Demonstration Video: [YOUTUBE LINK](https://youtu.be/fQpnvV6-Hjw)
+
+The evaluation results are limited to the selected datasets and experimental configurations. AI-generated security findings and extracted candidate indicators require independent analyst verification.
